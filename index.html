@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una carta para ti ♡</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #090609;
+  color: #f8dce9;
+  font-family: Georgia, serif;
+  text-align: center;
+  padding: 30px 18px;
+}
+
+.container {
+  max-width: 430px;
+  margin: 40px auto;
+  padding: 28px 20px;
+  border: 1px solid #a83b68;
+  background: #160d14;
+  box-shadow: 0 0 25px #70203e55;
+}
+
+h1 {
+  color: #f18bb5;
+  font-size: 32px;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  color: #c99aaf;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.rose {
+  font-size: 45px;
+  margin: 20px;
+}
+
+button {
+  background: #a83261;
+  color: white;
+  border: 1px solid #f18bb5;
+  padding: 13px 22px;
+  margin: 12px;
+  border-radius: 5px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #d34d80;
+}
+
+.letter {
+  display: none;
+  text-align: left;
+  line-height: 1.9;
+  padding: 20px;
+  margin-top: 20px;
+  background: #24131e;
+  border: 1px solid #71344e;
+  white-space: pre-line;
+}
+
+.letter.show {
+  display: block;
+}
+
+.footer {
+  color: #a77c90;
+  font-size: 12px;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="rose">🥀</div>
+
+  <h1>Para ti ♡</h1>
+
+  <p class="subtitle">
+    Hay cosas que a veces cuesta decir...
+    <br>
+    Por eso hice esto para ti.
+  </p>
+
+  <button onclick="openLetter()">
+    Abrir mi carta ♡
+  </button>
+
+  <div class="letter" id="letter">
+    Querida amiga:
+
+    Quería dedicarte este pequeño espacio
+    porque eres una persona especial.
+
+    A veces no hacen falta grandes palabras
+    para expresar lo mucho que alguien
+    puede significar.
+
+    Gracias por tu amistad, por los momentos
+    compartidos y por ser tú.
+
+    Espero que esta pequeña sorpresa
+    te saque una sonrisa.
+
+    Con cariño. ♡
+  </div>
+
+  <div>
+    <button onclick="playMusic()" id="musicButton">
+      ♫ Reproducir música
+    </button>
+  </div>
+
+  <p class="footer">
+    Made with love ♡
+  </p>
+
+</div>
+
+<audio id="music" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function openLetter() {
+  document.getElementById("letter")
+    .classList.toggle("show");
+}
+
+function playMusic() {
+  const music = document.getElementById("music");
+  const button = document.getElementById("musicButton");
+
+  if (music.paused) {
+    music.play().then(() => {
+      button.textContent = "♫ Pausar música";
+    }).catch(() => {
+      alert("Primero debes añadir el archivo de música.");
+    });
+  } else {
+    music.pause();
+    button.textContent = "♫ Reproducir música";
+  }
+}
+</script>
+
+</body>
+</html>
